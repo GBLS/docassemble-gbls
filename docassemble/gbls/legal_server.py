@@ -1,7 +1,10 @@
 from docassemble.base.core import DAObject, DAList, DADict, DAOrderedDict
 from docassemble.base.util import as_datetime, Individual, Person, from_b64_json, DARedis
 import docassemble.base.functions
-from docassemble.webapp.backend import encrypt_object, decrypt_object
+try:
+  from docassemble.webapp.utils.encryption import encrypt_object, decrypt_object
+except ImportError:  # docassemble before 1.10
+  from docassemble.webapp.backend import encrypt_object, decrypt_object
 from nameparser import HumanName
 import re
 import usaddress
